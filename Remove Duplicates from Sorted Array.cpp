@@ -1,0 +1,31 @@
+#include <stdio.h>
+
+int removeDuplicates(int* nums, int numsSize) {
+    if (numsSize == 0) return 0;
+    int insertPos = 1; 
+    for (int i = 1; i < numsSize; i++) {
+        if (nums[i] != nums[i - 1]) {
+            nums[insertPos] = nums[i];
+            insertPos++;
+        }
+    }
+
+    return insertPos;
+}
+
+int main() {
+    int nums[] = {0,0,1,1,1,2,2,3,3,4};
+    int numsSize = sizeof(nums)/sizeof(nums[0]);
+
+    int k = removeDuplicates(nums, numsSize);
+
+    printf("Number of unique elements: %d\n", k);
+    printf("Array after removing duplicates: ");
+    for (int i = 0; i < k; i++) {
+        printf("%d ", nums[i]);
+    }
+    printf("\n");
+
+    return 0;
+}
+
